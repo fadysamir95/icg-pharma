@@ -15,7 +15,7 @@ export const site = {
     { name: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/company/icg-pharma/' },
   ],
   // --- UNVERIFIED: fill in once confirmed ---
-  email: null,            // general enquiries
+  email: 'info@icg-pharma.com', // general enquiries
   recruitmentEmail: 'hr@icg-pharma.com', // careers ONLY – never show as general contact
   phone: null,            // HIDDEN everywhere until an official number is provided
   address: 'El Nozha Bridge, Almaza, Cairo 11774',
