@@ -299,7 +299,7 @@ ${draftNote('Additional company figures (founding year, team size, portfolio siz
     title: 'Careers at ICG Pharma | Pharmaceutical Jobs in Egypt',
     description: 'Join ICG Pharma. Learn about careers at an Egyptian pharmaceutical and cosmeceutical company and send your application.',
     hero: pageHero('Careers at ICG Pharma', 'Build a career in pharmaceuticals and cosmeceuticals with a team that values quality and people.', crumbs),
-    body: section('', `<div class="row g-5"><div class="col-lg-5"><h2>Join our team</h2><p>We welcome applications from motivated professionals who share our commitment to quality and integrity. Submit your details and CV and we will keep them on file for suitable opportunities.</p><div class="card-x card-auto"><h3>Open positions</h3><p class="ph-block">No vacancies are published yet. Open roles &ndash; to be confirmed.</p></div><p>Recruitment email: ${site.recruitmentEmail ? `<a href="mailto:${esc(site.recruitmentEmail)}">${esc(site.recruitmentEmail)}</a>` : ph(null, 'Recruitment email')}</p></div><div class="col-lg-7"><div class="card-x">${form}</div></div></div>`),
+    body: section('', `<div class="row g-5"><div class="col-lg-5"><h2>Join our team</h2><p>We welcome applications from motivated professionals who share our commitment to quality and integrity. Submit your details and CV and we will keep them on file for suitable opportunities.</p><p>Recruitment email: ${site.recruitmentEmail ? `<a href="mailto:${esc(site.recruitmentEmail)}">${esc(site.recruitmentEmail)}</a>` : ph(null, 'Recruitment email')}</p></div><div class="col-lg-7"><div class="card-x">${form}</div></div></div>`),
   });
 }
 
