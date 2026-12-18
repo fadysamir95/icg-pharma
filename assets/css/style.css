@@ -218,3 +218,16 @@ main:focus { outline: none; }
 .hero h1 em { color: #f0a0ff; font-style: normal; }
 .card-x.card-auto { height: auto; margin-block-end: 1.25rem; }
 .site-footer .contact-list + p { margin-block-start: 1.25rem; }
+
+/* Social links */
+.social-list { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0 0 !important; padding: 0; list-style: none; }
+.social-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem 1rem; border-radius: 999px; border: 1px solid rgb(255 255 255 / .3); color: #fff !important; text-decoration: none !important; font-size: .95rem; transition: background-color .2s, border-color .2s, transform .2s; }
+.social-link:hover { background: rgb(255 255 255 / .12); border-color: #f0a0ff; transform: translateY(-2px); }
+.social-link .icon { width: 1.25rem; height: 1.25rem; transition: color .2s; }
+.social-link:hover .icon { color: #f0a0ff; }
+.social-list-dark .social-link { color: var(--navy) !important; border-color: var(--line); background: #fff; }
+.social-list-dark .social-link:hover { border-color: var(--teal); background: var(--bg-alt); }
+.social-list-dark .social-link:hover .icon { color: var(--teal); }
+.social-h { font-size: 1rem; margin-block: 1.5rem 0; }
+.site-footer .social-list { display: flex; } .site-footer .social-link { padding: .5rem 1rem; }
+.site-footer .social-list { gap: .6rem; } .site-footer li a.social-link { display: inline-flex; gap: .5rem; padding: .5rem 1rem; text-decoration: none; }

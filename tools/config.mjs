@@ -9,7 +9,11 @@ export const site = {
   locale: 'en_EG',
   country: 'Egypt',
   tagline: 'Pharmaceutical and cosmeceutical company in Egypt',
-  facebook: 'https://www.facebook.com/share/1BawhFHHh1/?mibextid=wwXIfr',
+  // Verified social accounts ONLY. Add new ones here (icon must exist in the sprite in tools/build.mjs).
+  social: [
+    { name: 'Facebook', icon: 'facebook', url: 'https://www.facebook.com/share/1BawhFHHh1/?mibextid=wwXIfr' },
+    { name: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/company/icg-pharma/' },
+  ],
   // --- UNVERIFIED: fill in once confirmed ---
   email: null,            // general enquiries
   recruitmentEmail: 'hr@icg-pharma.com', // careers ONLY – never show as general contact

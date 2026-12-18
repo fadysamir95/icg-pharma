@@ -10,6 +10,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const icon = (n, cls = '') => `<svg class="icon ${cls}" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`;
 const ph = (v, label) => (v ? esc(v) : `<span class="ph">${esc(label)} &ndash; to be confirmed</span>`);
 const addrLink = () => (site.address ? `<a href="${site.mapUrl}" target="_blank" rel="noopener noreferrer">${esc(site.address)}, ${site.country}<span class="visually-hidden"> (opens in Google Maps in a new tab)</span></a>` : ph(null, 'Address'));
+const socialLinks = (cls = '') => `<ul class="social-list ${cls}" aria-label="Social media">${site.social.map((n) => `<li><a class="social-link" href="${n.url}" target="_blank" rel="noopener noreferrer" aria-label="ICG Pharma on ${n.name} (opens in a new tab)">${icon(n.icon)}<span class="social-name">${n.name}</span></a></li>`).join('')}</ul>`;
 const year = new Date().getFullYear();
 
 /* ---------- shared fragments ---------- */
@@ -28,6 +29,7 @@ const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden=
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M5.2 9h3v10h-3zM6.7 4.2a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.3 9h2.9v1.4c.5-.9 1.600-1.700 3.200-1.700 3.100 0 3.700 2 3.700 4.700V19h-3v-5c0-1.200 0-2.700-1.700-2.700s-1.900 1.300-1.900 2.600V19h-3z" fill="currentColor"/></symbol>
 <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8.5V7c0-.8.3-1.2 1.3-1.2H17V3h-2.6C11.700 3 10.500 4.600 10.500 6.800v1.700H8v3h2.500V21H14v-9.500h2.600l.4-3z" fill="currentColor"/></symbol>
 <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M3 11l4-4 4 1 4-1 6 5-4 6-3-1-2 2-3-1-2 1zM7 7L3 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5C6.500 4.500 9.500 4.500 12 6c2.500-1.500 5.500-1.500 8-.5V19c-2.500-1-5.500-1-8 .5-2.500-1.500-5.500-1.500-8-.5z M12 6v13.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
@@ -62,7 +64,7 @@ function footer() {
 <div class="footer-brand">
 <a class="brand brand-badge" href="/" aria-label="${site.name} – home">${logoSvg('brand-mark')}</a>
 <p>${site.tagline}. Committed to scientific rigour, quality and trust.</p>
-<p><a class="social" href="${site.facebook}" target="_blank" rel="noopener noreferrer">${icon('facebook')}<span>ICG Pharma on Facebook<span class="visually-hidden"> (opens in a new tab)</span></span></a></p>
+${socialLinks()}
 </div>
 <nav aria-label="Company"><h2 class="footer-h">Company</h2><ul>
 <li><a href="/about/">About us</a></li><li><a href="/expertise/">Our expertise</a></li><li><a href="/quality/">Quality</a></li><li><a href="/careers/">Careers</a></li></ul></nav>
@@ -96,7 +98,7 @@ const orgSchema = {
   description: `${site.name} is a pharmaceutical and cosmeceutical company in Egypt.`,
   address: { '@type': 'PostalAddress', streetAddress: 'El Nozha Bridge, Almaza', addressLocality: 'Cairo', postalCode: '11774', addressCountry: 'EG' },
   ...(site.mapUrl ? { hasMap: site.mapUrl } : {}),
-  sameAs: [site.facebook],
+  sameAs: site.social.map((n) => n.url),
   ...(site.email ? { email: site.email } : {}),
   ...(site.phone ? { telephone: site.phone } : {}),
 };
@@ -315,7 +317,8 @@ ${draftNote('Additional company figures (founding year, team size, portfolio siz
 <li>${icon('pin')}<span><strong>Location</strong><br>${addrLink()}</span></li>
 ${site.phone ? `<li>${icon('phone')}<span><strong>Phone</strong><br><a href="tel:${esc(site.phone.replace(/\s/g, ''))}">${esc(site.phone)}</a></span></li>` : ''}
 <li>${icon('mail')}<span><strong>Email</strong><br>${site.email ? `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : ph(null, 'Email')}</span></li>
-<li>${icon('facebook')}<span><strong>Social media</strong><br><a href="${site.facebook}" target="_blank" rel="noopener noreferrer">ICG Pharma on Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></span></li></ul></div>
+</ul>
+<h3 class="social-h">Follow us</h3>${socialLinks('social-list-dark')}</div>
 <div class="col-lg-7"><div class="card-x"><h2 class="h3">Send us a message</h2>${form}</div></div></div>`),
   });
 }
