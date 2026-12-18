@@ -1,7 +1,5 @@
 ---
 deployment:
   tasks:
-    # Document root of the main domain. Change if the site lives in a subfolder/addon domain.
     - export DEPLOYPATH=/home/icgpsdcm/public_html/
-    - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp -R index.html 404.html robots.txt sitemap.xml .htaccess about expertise quality careers contact assets $DEPLOYPATH
